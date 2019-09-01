@@ -21,7 +21,7 @@ union all
 select distinct title
 from movie)
 order by name;
-
+------------------------------------------------------------------------------------------------------------
 Question 2:
 Find the titles of all movies not reviewed by Chris Jackson. 
 
@@ -35,3 +35,19 @@ where ra.rid =
 (select r.rid
 from reviewer r
 where r.name='Chris Jackson'));
+----------------------------------------------------------------------------------------------------------
+Question 3:
+For all pairs of reviewers such that both reviewers gave a rating to the same movie, return the names of both reviewers. Eliminate duplicates, don't pair reviewers with themselves, and include each pair only once. For each pair, return the names in the pair in alphabetical order. 
+
+Answer:
+select distinct r1.name, r2.name
+from movie m,
+reviewer r1,reviewer r2,
+rating ra1,rating ra2
+where r1.rid=ra1.rid and r2.rid=ra2.rid
+and r1.rid<>r2.rid
+and r1.name<r2.name
+and m.mid=ra1.mid
+and m.mid=ra2.mid;
+----------------------------------------------------------------------------------------------------------------
+
