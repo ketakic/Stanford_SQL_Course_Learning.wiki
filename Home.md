@@ -50,4 +50,13 @@ and r1.name<r2.name
 and m.mid=ra1.mid
 and m.mid=ra2.mid;
 ----------------------------------------------------------------------------------------------------------------
+Question 4 : List movie titles and average ratings, from highest-rated to lowest-rated. If two or more movies have the same average rating, list them in alphabetical order. 
 
+Answer :  
+select m.title, avg(ra.stars) a1
+from
+movie m, rating ra
+where  m.mid=ra.mid
+group by m.mid, m.title
+order by a1 desc,m.title;
+-------------------------------------------------------------------------------------------------------------
