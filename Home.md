@@ -72,3 +72,16 @@ having avg(ra.stars) =(select min(sub1.avgr) from
                             from rating
                             group by mid 
                            )sub1);
+--------------------------------------------------------------------------------------------------------------
+Question 6 : Find the movie(s) with the highest average rating. Return the movie title(s) and average rating. (Hint: This query is more difficult to write in SQLite than other systems; you might think of it as finding the highest average rating and then choosing the movie(s) with that average rating.) 
+
+Answer :  
+select m.title,avg(ra.stars)
+from movie m, rating ra
+where m.mid=ra.mid
+group by m.title
+having avg(ra.stars)=
+(select max(sub2.avrg) from
+(select avg(stars) avrg
+from rating
+group by mid)sub2);
