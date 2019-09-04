@@ -60,3 +60,15 @@ where  m.mid=ra.mid
 group by m.mid, m.title
 order by a1 desc,m.title;
 -------------------------------------------------------------------------------------------------------------
+Question 5 : Find the movie(s) with the lowest average rating. Return the movie title(s) and average rating. (Hint: This query may be more difficult to write in SQLite than other systems; you might think of it as finding the lowest average rating and then choosing the movie(s) with that average rating.) 
+
+Answer :  
+select m.title, avg(ra.stars)
+from movie m, rating ra
+where m.mid=ra.mid
+group by m.title
+having avg(ra.stars) =(select min(sub1.avgr) from
+                        (select avg(stars) avgr
+                            from rating
+                            group by mid 
+                           )sub1);
