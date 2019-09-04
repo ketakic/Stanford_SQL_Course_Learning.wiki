@@ -17,3 +17,14 @@ select name from highschooler where id in
 from highschooler h, friend f
 where h.id=f.id1
 and h.name='Gabriel');
+---------------------------------------------------------------------------------
+Question 2  
+For every student who likes someone 2 or more grades younger than themselves, return that student's name and grade, and the name and grade of the student they like. 
+
+Answer :  
+select distinct h1.name, h1.grade,h2.name, h2.grade
+from highschooler h1, highschooler h2, likes l
+where (h1.grade-2) >= (h2.grade)
+and 
+h1.id=l.id1
+and h2.id=l.id2;
