@@ -85,3 +85,15 @@ having avg(ra.stars)=
 (select avg(stars) avrg
 from rating
 group by mid)sub2);
+------------------------------------------------------------------------------------------------------------
+Question 7 : Some directors directed more than one movie. For all such directors, return the titles of all movies directed by them, along with the director name. Sort by director name, then movie title. (As an extra challenge, try writing the query both with and without COUNT.) 
+
+Answer :  
+select m1.title, m1.director
+from movie m1
+where m1.director in
+(select  m.director
+from movie m
+group by m.director
+having count(m.mid)>1)
+order by m1.director, m1.title;
