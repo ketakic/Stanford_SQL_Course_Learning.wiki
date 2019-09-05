@@ -28,3 +28,18 @@ where (h1.grade-2) >= (h2.grade)
 and 
 h1.id=l.id1
 and h2.id=l.id2;
+-----------------------------------------------------------------
+Question 3
+Find the name and grade of all students who are liked by more than one other student. 
+
+Answer :  
+select distinct h.name, h.grade
+from highschooler h,
+likes l1,
+likes l2
+where h.id=l1.id2
+and h.id=l2.id2
+and l1.id1<>l2.id1;
+ 
+// Explanation : 2 instances of likes, one instance of highschooler ... like(id1,id2) -> id1 likes id2 ... that means our studentid should be at id2 and two instances of like should have different person that likes us! that's why adding condition as l1.id1<>l2.id1
+---------------------------------------------------------------------
