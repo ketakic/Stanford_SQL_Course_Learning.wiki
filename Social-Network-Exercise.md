@@ -52,3 +52,34 @@ from highschooler
 where id not in (select l1.id1 from likes l1 union all select l2.id2 from likes l2)
 order by grade, name;
 ---------------------------------------------------------------------------
+Question :  
+For every situation where student A likes student B, but we have no information about whom B likes (that is, B does not appear as an ID1 in the Likes table), return A and B's names and grades. 
+
+Sample data 
+Highschooler (ID)
+100
+200
+300
+400
+
+Likes ( ID1, ID2 ) 
+100 200
+100 300
+300 400
+
+Answer :  
+select h1.name A_name, 
+       h1.grade A_grade,
+       h2.name B_name, 
+       h2.grade B_grade 
+from likes l2, 
+     highschooler h1 , 
+     highschooler h2
+where l2.id2 not in
+                (select l1.id1
+                    from likes l1)
+and h1.id=l2.id1
+and h2.id=l2.id2;
+
+Explanation: first focus on creating two instances of likes table, then check that id2 from one instance should not be part of id1 from first instance!
+-----------------------------------------------------------------------------------------------------
