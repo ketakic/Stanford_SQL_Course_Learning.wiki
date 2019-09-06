@@ -43,3 +43,12 @@ and l1.id1<>l2.id1;
  
 // Explanation : 2 instances of likes, one instance of highschooler ... like(id1,id2) -> id1 likes id2 ... that means our studentid should be at id2 and two instances of like should have different person that likes us! that's why adding condition as l1.id1<>l2.id1
 ---------------------------------------------------------------------
+Question : 
+Find all students who do not appear in the Likes table (as a student who likes or is liked) and return their names and grades. Sort by grade, then by name within each grade. 
+
+Answer : 
+select  name, grade
+from highschooler 
+where id not in (select l1.id1 from likes l1 union all select l2.id2 from likes l2)
+order by grade, name;
+---------------------------------------------------------------------------
