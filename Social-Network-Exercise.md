@@ -83,3 +83,18 @@ and h2.id=l2.id2;
 
 Explanation: first focus on creating two instances of likes table, then check that id2 from one instance should not be part of id1 from first instance!
 -----------------------------------------------------------------------------------------------------
+Question 
+Find names and grades of students who only have friends in the same grade. Return the result sorted by grade, then by name within each grade. 
+
+Answer 
+SELECT name,grade
+FROM Highschooler
+WHERE ID not IN (
+SELECT ID1
+FROM Highschooler H1, Friend f, Highschooler H2
+WHERE H1.ID=f.ID1 AND h2.ID=f.ID2 AND H1.grade<>h2.grade)
+ORDER BY grade,name;
+
+Explanation : it is asking for student with only friends from same grade so let us apply negation .. student should not belong to one that has friends from different grades
+-------------------------------------------------------------------------------------------------------
+ 
