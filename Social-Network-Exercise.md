@@ -97,4 +97,15 @@ ORDER BY grade,name;
 
 Explanation : it is asking for student with only friends from same grade so let us apply negation .. student should not belong to one that has friends from different grades
 -------------------------------------------------------------------------------------------------------
- 
+Question 
+What is the average number of friends per student? (Your result should be just one number.)
+
+Answer
+select avg(sub1.c1)
+from
+(select h.id, count(*) c1
+from highschooler h, friend f
+where h.id=f.id1
+group by h.id)sub1;
+--------------------------------------------------------------------------------
+
