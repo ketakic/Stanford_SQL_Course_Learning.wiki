@@ -108,4 +108,15 @@ from highschooler h, friend f
 where h.id=f.id1
 group by h.id)sub1;
 --------------------------------------------------------------------------------
+Question
+Find the number of students who are either friends with Cassandra or are friends of friends of Cassandra. Do not count Cassandra, even though technically she is a friend of a friend.
 
+Answer 
+select count(*)
+  FROM Friend f1, friend f2
+  WHERE f1.ID1 = (
+    SELECT ID
+    FROM Highschooler
+    WHERE name = 'Cassandra')
+    and f1.id2=f2.id1;
+------------------------------------------------------------------------------------------------ 
