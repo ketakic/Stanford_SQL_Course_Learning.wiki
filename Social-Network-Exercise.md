@@ -120,3 +120,20 @@ select count(*)
     WHERE name = 'Cassandra')
     and f1.id2=f2.id1;
 ------------------------------------------------------------------------------------------------ 
+Question 
+Find the name and grade of the student(s) with the greatest number of friends.
+
+Answer
+select name, grade from highschooler where id in
+(select id111 from
+    (select f.id1 id111, count(*) c1
+        from highschooler h, friend f
+        where h.id=f.id1
+        group by f.id1
+        having c1=(select max(c1) from (select f.id1 id111, count(*) c1
+                                        from highschooler h, friend f
+                                        where h.id=f.id1
+                                        group by f.id1)
+                    )
+    ));
+------------------------------------------------------------
