@@ -136,4 +136,15 @@ select name, grade from highschooler where id in
                                         group by f.id1)
                     )
     ));
-------------------------------------------------------------
+------------------------------------------------------------------------------------------------
+Question
+If two students A and B are friends, and A likes B but not vice-versa, remove the Likes tuple.
+
+Answer
+delete from likes where id1 in
+(select l1.id1
+from friend f1,
+likes l1,
+likes l2
+where (f1.id1=l1.id1 and f1.id2=l1.id2)
+and l1.id2 not in (select id1 from likes where id2=l1.id1));
